@@ -1,1 +1,372 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Vivek | Portfolio</title></head><body><h1>Vivek</h1></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivek Kalariya | Software Engineer</title>
+<meta name="description" content="Vivek Kalariya is a software engineer in Ahmedabad, India, working on PHP and Magento e-commerce systems and Python web scraping.">
+<meta property="og:title" content="Vivek Kalariya | Software Engineer">
+<meta property="og:description" content="PHP and Magento e-commerce systems, and Python web scraping.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathslover1.github.io/portfolio/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffbf2e'/%3E%3Cpath d='M7 8l9 17 9-17' fill='none' stroke='%2317191f' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --sun:#ffbf2e; --ink:#17191f;
+  --bg:#fff; --text:#17191f; --soft:#565b67; --line:#d5d8de; --panel:#f1f3f6; --ok:#08694c; --bad:#a8321f;
+  --sans:Archivo,"Helvetica Neue",Arial,sans-serif; --mono:"Spline Sans Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15171c; --text:#eceef2; --soft:#a6acb9; --line:#353945; --panel:#1f222a; --ok:#6fd6b0; --bad:#ff9c8a;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans)}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+ul{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,textarea,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{width:min(75rem,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;color:#17191f;padding:.5rem 1rem;z-index:2}
+
+/* opening */
+.top{background:var(--sun);color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 2rem;padding-block:1.25rem}
+.bar a{text-decoration:none;padding-block:.35rem}
+.bar a:hover{text-decoration:underline}
+.bar .me{font-weight:700}
+.bar nav{display:flex;gap:1.5rem}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem;align-items:center;padding-block:3rem 5rem}
+h1{font-size:clamp(2.5rem,5.1vw,4.4rem);font-weight:800;font-stretch:112%;letter-spacing:-.025em;line-height:1}
+.hero .lead{margin-top:1.5rem;font-size:1.2rem;line-height:1.5;max-width:32em}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:.8rem 1.3rem;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:#343843}
+
+/* demos */
+.demo{background:var(--bg);color:var(--text);border-radius:6px;overflow:hidden;min-width:0}
+.demo header{padding:1.25rem 1.25rem .9rem}
+.demo h2,.job .demo h3{font-size:1.15rem;font-weight:700}
+.demo header p{color:var(--soft);font-size:.95rem;line-height:1.45;margin-top:.3rem}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1.25rem .9rem}
+.picks button{background:none;border:1px solid var(--line);border-radius:4px;padding:.45rem .8rem;font-size:.92rem;cursor:pointer}
+.picks button:hover{border-color:var(--text)}
+.picks button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+textarea{display:block;width:100%;height:12.2rem;border:0;border-block:1px solid var(--line);background:var(--panel);padding:.9rem 1.25rem;font:400 .8125rem/1.6 var(--mono);resize:vertical;border-radius:0;white-space:pre;overflow:auto}
+textarea:focus-visible{outline-offset:-3px}
+.rec{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.35}
+.rec th,.rec td{text-align:left;padding:.5rem .5rem;border-bottom:1px solid var(--line);vertical-align:baseline;font-weight:400}
+.rec tr:last-child>*{border-bottom:0}
+.rec th{color:var(--soft);padding-left:1.25rem;width:6.5rem}
+.rec .val{font-weight:600;font-variant-numeric:tabular-nums}
+.rec .how{color:var(--soft);padding-right:1.25rem;font-size:.85rem;text-align:right}
+.rec .none{color:var(--bad);font-weight:400}
+
+/* sections */
+main section{padding-block:5.5rem 0}
+h2.big{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin-bottom:2.5rem}
+.job{border-top:2px solid var(--text);padding-block:1.75rem 4rem}
+.job:last-child{padding-bottom:0}
+.job h3{font-size:1.65rem;font-weight:700;letter-spacing:-.01em}
+.tech{color:var(--soft);margin-top:.5rem}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem 3.5rem}
+.two p+p,.pts{margin-top:1rem}
+.pts li{padding-left:1.25rem;position:relative}
+.pts li+li{margin-top:.6rem}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:.5rem;height:.5rem;background:var(--sun)}
+.bundle{margin-top:2.25rem;border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.bundle header{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.parts{padding:.5rem 1.25rem 1rem}
+.parts li{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid var(--line)}
+.parts li:last-child{border:0}
+.parts label{flex:1;display:flex;gap:.75rem;align-items:center;padding-block:.75rem;cursor:pointer}
+.parts input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--ok);flex:none}
+.parts small{color:var(--soft);font-size:.88rem;display:block;line-height:1.3}
+.parts input[type=number]{width:3.6rem;padding:.35rem .4rem;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+.out{background:var(--panel);padding:1.25rem}
+.out .sku{font:500 1.05rem/1.5 var(--mono);overflow-wrap:anywhere;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.out dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;margin-top:1rem}
+.out dt{color:var(--soft)}
+.out dd{font-weight:600;font-variant-numeric:tabular-nums}
+
+.hist li{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.25rem 2rem;padding-block:1.25rem;border-top:1px solid var(--line)}
+.hist .when{color:var(--soft);font-variant-numeric:tabular-nums}
+.hist h3{font-size:1.2rem;font-weight:700}
+.hist p{max-width:40em}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.kit h3{font-size:1.05rem;font-weight:700;padding-bottom:.6rem;border-bottom:2px solid var(--text);margin-bottom:.6rem}
+.kit li{padding-block:.2rem}
+.also{margin-top:2.5rem;color:var(--soft);max-width:42em}
+
+.end{background:var(--sun);color:var(--ink);margin-top:6rem;padding-block:5rem 2rem}
+.end h2{font-size:clamp(2.1rem,4.6vw,3.7rem);font-weight:800;font-stretch:112%;letter-spacing:-.025em}
+.end .lead{font-size:1.2rem;margin-top:1rem;max-width:34em}
+.mail{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-top:2rem}
+.mail>a{font-size:clamp(1.05rem,2.5vw,1.6rem);font-weight:600;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:4.5rem;padding-top:1.25rem;border-top:1px solid var(--ink)}
+.foot div{display:flex;gap:1.5rem}
+
+@media (max-width:900px){
+  .hero,.two,.bundle{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:2.5rem;padding-block:2rem 3.5rem}
+  .kit{grid-template-columns:minmax(0,1fr);gap:2rem}
+  main section{padding-top:4rem}
+}
+@media (max-width:560px){
+  .hist li{grid-template-columns:minmax(0,1fr)}
+  .rec .how{display:none}
+  .rec .val{padding-right:1.25rem}
+  .bar nav{gap:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.demo,.bar nav,.acts{display:none}.hero{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<div class="top">
+  <div class="wrap bar">
+    <a class="me" href="#">Vivek Kalariya</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>I build the systems behind online stores.</h1>
+      <p class="lead">I’m Vivek, a software engineer in Ahmedabad, India. I write PHP and Magento for e-commerce operations, and Python that turns messy product pages into clean data.</p>
+      <div class="acts"><a class="btn" href="mailto:vivekkalariya12345@gmail.com">Email me</a><a href="#work">See my work</a></div>
+    </div>
+    <div class="demo">
+      <header>
+        <h2>Three page layouts, one clean record</h2>
+        <p>A small version of my scraping work. Pick a layout or edit the HTML, and the record updates.</p>
+      </header>
+      <div class="picks" role="group" aria-label="Page layout">
+        <button type="button" data-s="table" aria-pressed="true">Spec table</button>
+        <button type="button" data-s="json" aria-pressed="false">JSON-LD</button>
+        <button type="button" data-s="text" aria-pressed="false">Loose text</button>
+      </div>
+      <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Product page HTML"></textarea>
+      <table class="rec" aria-label="Extracted record"><tbody id="rec"><tr><td>This demo needs JavaScript.</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="work" class="wrap">
+  <h2 class="big">Work</h2>
+
+  <article class="job">
+    <div class="two">
+      <div><h3>1StopBedrooms</h3><p class="tech">Magento 1.9, Core PHP, jQuery, MySQL</p></div>
+      <div>
+        <p>A U.S. e-commerce platform. I work on the modules its teams use to manage products, orders and shipments, including inventory sync, auto-split shipments, express freight and merchant reports.</p>
+        <ul class="pts">
+          <li>Built a bundle creation system that generates bundle SKUs from simple products, with full attribute mapping.</li>
+          <li>Built a central place to manage manufacturer product data, with flexible file parsing and automated reports that cut manual work for the data team.</li>
+          <li>Developed modules for sales by brand, order management and merchant analytics.</li>
+          <li>Took a lead role in performance tuning and database management.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="demo bundle">
+      <header><h3>Try the idea: build a bundle</h3><p>Choose simple products to get one sellable bundle. This is a simplified demo with made-up products.</p></header>
+      <ul class="parts" id="parts"></ul>
+      <div class="out" aria-live="polite"><p class="sku" id="sku"></p><dl id="tot"></dl></div>
+    </div>
+  </article>
+
+  <article class="job two">
+    <div><h3>Web scraping framework</h3><p class="tech">Python, BeautifulSoup, cURL, urllib</p></div>
+    <div>
+      <p>A reusable framework that extracts structured product data from multi-level websites. New sites can be added with minimal code changes.</p>
+      <ul class="pts">
+        <li>Walks a site’s hierarchy and picks the extraction logic from the page type and HTML patterns.</li>
+        <li>Adapts to several data formats and pagination styles, with bulk fetching where a site allows it.</li>
+        <li>Shares utilities for cleaning, normalizing, retrying and handling failures.</li>
+        <li>Outputs product datasets, Markdown tables, documentation and media metadata.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="job two">
+    <div><h3>E-commerce web application</h3><p class="tech">Core PHP, MySQL, MVC, jQuery, Ajax</p></div>
+    <div>
+      <p>A complete shopping site written in Core PHP on an MVC structure.</p>
+      <ul class="pts">
+        <li>Product listings, categories, sign-in, and a cart and checkout that update through Ajax.</li>
+        <li>An admin panel for managing products and orders.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="experience" class="wrap">
+  <h2 class="big">Experience and education</h2>
+  <ul class="hist">
+    <li><span class="when">Jan 2024 – present</span><div><h3>Software Developer, Cybercom Creation</h3><p>Ahmedabad. Magento and PHP e-commerce development, and Python web scraping.</p></div></li>
+    <li><span class="when">Jul – Aug 2023</span><div><h3>Software Developer Intern, Highsense</h3><p>Surat.</p></div></li>
+    <li><span class="when">2023</span><div><h3>Python Bootcamp, IIT Bombay</h3><p>A seven-day virtual program.</p></div></li>
+    <li><span class="when">2022 – 2023</span><div><h3>Co-leader, Techno Club management team</h3><p>Co-led events from start to finish: planning, registrations, permissions, logistics and coordination between teams.</p></div></li>
+    <li><span class="when">Sep 2020 – Sep 2024</span><div><h3>Bachelor of Engineering</h3><p>Gujarat Technological University.</p></div></li>
+  </ul>
+</section>
+
+<section id="skills" class="wrap">
+  <h2 class="big">Skills</h2>
+  <div class="kit">
+    <div><h3>Languages</h3><ul><li>PHP (Core)</li><li>Python</li><li>JavaScript</li></ul></div>
+    <div><h3>Platforms and data</h3><ul><li>Magento</li><li>MySQL and database design</li><li>jQuery and Ajax</li><li>BeautifulSoup</li></ul></div>
+    <div><h3>How I work</h3><ul><li>Debugging and performance tuning</li><li>MVC architecture</li><li>Project management</li><li>Team coordination and mentoring</li></ul></div>
+  </div>
+  <p class="also">Away from work, I like trying new web technologies, reading about system design, gaming and solving logic puzzles.</p>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap">
+    <h2>Have something to build?</h2>
+    <p class="lead">Email is the best way to reach me.</p>
+    <div class="mail"><a href="mailto:vivekkalariya12345@gmail.com">vivekkalariya12345@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
+    <div class="foot"><span>Vivek Kalariya, Ahmedabad, India</span><div><a href="https://www.linkedin.com/in/vivek-kalariya-265904236">LinkedIn</a><a href="https://github.com/mathslover1">GitHub</a></div></div>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const usd = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+/* ---------- Product page parser ---------- */
+const samples = {
+table: `<h1 class="title">  Arden   Queen Bed </h1>
+<span class="price">$ 1,249.00</span>
+<table>
+  <tr><th>Item No.</th><td>ard-q-201</td></tr>
+  <tr><th>Dimensions</th>
+      <td>64"W x 86"D x 52"H</td></tr>
+  <tr><th>Availability</th><td>In Stock</td></tr>
+</table>`,
+json: `<script type="application/ld+json">
+{ "@type": "Product",
+  "name": "Arden Queen Bed",
+  "sku": "ARD-Q-201",
+  "size": "64 x 86 x 52 in",
+  "offers": { "price": "1249.00",
+    "availability": "https://schema.org/InStock" } }
+<\/script>`,
+text: `<div class="p-wrap">
+  <b>ARDEN QUEEN BED</b>
+  <p>SKU: ARD-Q-201 | Now only USD 1249</p>
+  <p>Size 162.6 x 218.4 x 132.1 cm</p>
+  <p>In stock, ships in 2 days</p>
+</div>`};
+
+const tidy = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+const clean = {
+  name(s) { s = tidy(s); return s && s === s.toUpperCase() ? s.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()) : s; },
+  sku: s => tidy(s).toUpperCase(),
+  price(s) { const m = tidy(s).replace(/,/g, '').match(/\d+(\.\d+)?/); return m ? usd(+m[0]) : ''; },
+  size(s) {
+    s = tidy(s);
+    const m = s.match(/(\d+(?:\.\d+)?)\D{0,6}?[x×]\s*(\d+(?:\.\d+)?)\D{0,6}?[x×]\s*(\d+(?:\.\d+)?)/i);
+    if (!m) return '';
+    const k = /\d\s*cm\b/i.test(s) ? 2.54 : 1, [w, d, h] = m.slice(1).map(n => Math.round(n / k));
+    return `${w} W × ${d} D × ${h} H in`;
+  },
+  stock(s) { s = tidy(s); return /out\s*of\s*stock|sold\s*out/i.test(s) ? 'Out of stock' : /in\s*stock/i.test(s) ? 'In stock' : ''; }
+};
+const labels = {name: /^(product )?name$/i, sku: /^(sku|item (no|number)|model)\b/i, price: /price/i, size: /dimension|size/i, stock: /availab|stock/i};
+
+function parse(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html'), found = {};
+  const put = (key, raw, how) => { if (found[key]) return; const v = clean[key](raw); if (v) found[key] = [v, how]; };
+  // 1. structured data
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s => {
+    try {
+      const p = JSON.parse(s.textContent), o = [].concat(p.offers || {})[0];
+      put('name', p.name, 'JSON-LD'); put('sku', p.sku, 'JSON-LD'); put('price', o.price, 'JSON-LD');
+      put('size', p.size, 'JSON-LD'); put('stock', o.availability, 'JSON-LD, from URL');
+    } catch { /* invalid JSON: fall through to the other rules */ }
+  });
+  // 2. label and value rows
+  doc.querySelectorAll('tr').forEach(r => {
+    if (r.cells.length < 2) return;
+    const label = tidy(r.cells[0].textContent);
+    for (const k in labels) if (labels[k].test(label)) put(k, r.cells[1].textContent, 'Table row');
+  });
+  // 3. common elements, then text patterns
+  put('name', doc.querySelector('h1,h2,[class*=title]')?.textContent, 'Heading');
+  put('price', doc.querySelector('[class*=price]')?.textContent, 'Price element');
+  put('name', doc.querySelector('b,strong')?.textContent, 'Bold text, case fixed');
+  doc.querySelectorAll('script,style').forEach(n => n.remove());
+  const t = tidy(doc.body.textContent);
+  put('sku', t.match(/\b(?:sku|item no\.?|model)\s*[:#]?\s*([\w-]+)/i)?.[1], 'Text pattern');
+  put('price', t.match(/(?:\$|USD)\s*([\d,]+(?:\.\d+)?)/i)?.[1], 'Text pattern');
+  put('size', t, /\d\s*cm\b/i.test(t) ? 'Text, cm to inches' : 'Text pattern');
+  put('stock', t, 'Text pattern');
+  return found;
+}
+function showRecord() {
+  const f = parse($('src').value);
+  $('rec').replaceChildren(...[['name','Name'],['sku','SKU'],['price','Price'],['size','Size'],['stock','Stock']].map(([k, title]) => {
+    const tr = el('tr'), th = el('th', '', title); th.scope = 'row';
+    tr.append(th, el('td', f[k] ? 'val' : 'val none', f[k] ? f[k][0] : 'Not found'), el('td', 'how', f[k] ? f[k][1] : ''));
+    return tr;
+  }));
+}
+const picks = document.querySelectorAll('[data-s]');
+picks.forEach(b => b.onclick = () => {
+  picks.forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('src').value = samples[b.dataset.s]; $('src').scrollTop = 0; showRecord();
+});
+$('src').oninput = showRecord;
+$('src').value = samples.table; showRecord();
+
+/* ---------- Bundle builder ---------- */
+const items = [
+  {n: 'Queen bed',  s: 'Q201',  p: 1249, b: 3, k: 14, on: true,  q: 1},
+  {n: 'Nightstand', s: 'NS110', p: 279,  b: 1, k: 19, on: true,  q: 2},
+  {n: 'Dresser',    s: 'DR330', p: 899,  b: 1, k: 11, on: true,  q: 1},
+  {n: 'Mirror',     s: 'MR120', p: 229,  b: 1, k: 26, on: false, q: 1},
+  {n: 'Chest',      s: 'CH440', p: 649,  b: 1, k: 6,  on: false, q: 1}];
+function showBundle() {
+  const on = items.filter(i => i.on), dl = $('tot');
+  dl.replaceChildren();
+  if (on.length < 2) { $('sku').textContent = 'Choose at least two products.'; return; }
+  $('sku').textContent = 'ARD-BDL-' + on.map(i => i.s + (i.q > 1 ? 'X' + i.q : '')).join('-');
+  const low = on.reduce((a, i) => Math.floor(i.k / i.q) < Math.floor(a.k / a.q) ? i : a);
+  const sum = f => on.reduce((t, i) => t + f(i) * i.q, 0);
+  [['Price', usd(sum(i => i.p))], ['Pieces', sum(() => 1)], ['Boxes to ship', sum(i => i.b)],
+   ['Can sell', `${Math.floor(low.k / low.q)}, limited by ${low.n.toLowerCase()} stock`]]
+    .forEach(([a, b]) => dl.append(el('dt', '', a), el('dd', '', b)));
+}
+items.forEach(i => {
+  const li = el('li'), lab = el('label'), c = el('input'), txt = el('span', '', i.n), q = el('input');
+  c.type = 'checkbox'; c.checked = i.on; c.onchange = () => { i.on = c.checked; q.disabled = !i.on; showBundle(); };
+  txt.append(el('small', '', `${usd(i.p)}, ${i.k} in stock`));
+  q.type = 'number'; q.min = 1; q.max = 4; q.value = i.q; q.disabled = !i.on; q.setAttribute('aria-label', i.n + ' quantity');
+  q.oninput = () => { i.q = Math.min(4, Math.max(1, parseInt(q.value) || 1)); showBundle(); };
+  q.onblur = () => { q.value = i.q; };
+  lab.append(c, txt); li.append(lab, q); $('parts').append(li);
+});
+showBundle();
+
+/* ---------- Copy email ---------- */
+$('copy').onclick = async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('vivekkalariya12345@gmail.com'); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select the address to copy'; }
+  setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+};
+</script>
+</body>
+</html>
