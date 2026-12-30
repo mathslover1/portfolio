@@ -4,200 +4,143 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vivek Kalariya | Developer who grows with AI</title>
-<meta name="description" content="Vivek Kalariya is a developer who keeps exploring new AI features and how to use them well in real work. Ask about his projects, experience and skills.">
+<meta name="description" content="Vivek Kalariya is a developer who keeps exploring new AI features and how to use them well in real work.">
 <meta property="og:title" content="Vivek Kalariya | Developer who grows with AI">
-<meta property="og:description" content="Ask me about my work.">
+<meta property="og:description" content="Projects, experience and skills.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathslover1.github.io/portfolio/">
-<meta name="theme-color" content="#ffd3dc">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 2h12a8 8 0 018 8v8a8 8 0 01-8 8H12l-8 5 1-7a8 8 0 01-3-6v-8a8 8 0 018-8z' fill='%23ff5470'/%3E%3Cpath d='M10 9l6 11 6-11' fill='none' stroke='%232a0412' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23ff7a4d'/%3E%3Cstop offset='.5' stop-color='%23ffd2a0'/%3E%3Cstop offset='1' stop-color='%232150d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap">
 <style>
-:root{--pink:#ffd3dc;--wine:#3a0a1c;--coral:#ff5470;--pale:#fff0f3;--soft:#7a4356;color-scheme:light}
+:root{--bg:#0b0d10;--ink:#f4f1ec;--soft:#b4b4ba;--line:#ffffff2b;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--pink);color:var(--wine);font:400 1.125rem/1.5 Gabarito,"Trebuchet MS",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.15rem/1.55 Urbanist,"Century Gothic",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
-a{color:inherit;text-underline-offset:.18em}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
-.in{width:min(1120px,100% - 40px);margin-inline:auto}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;z-index:2}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto;position:relative}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px 16px;z-index:3}
 
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:22px}
-nav a{display:inline-block;text-decoration:none;padding-block:8px}nav a:hover{text-decoration:underline}
-nav b a{display:block;font-size:1.2rem}nav div{display:flex;gap:22px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding-block:22px;position:relative;z-index:2}
+nav a{display:inline-block;padding-block:8px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav>a{font-weight:600}nav div{display:flex;gap:24px}
 
-.hero{padding-block:clamp(20px,4vw,48px) 40px;text-align:center}
-h1{font-size:clamp(2.7rem,7.4vw,5.4rem);font-weight:750;line-height:.98;letter-spacing:-.035em}
-.hero>p{font-size:1.3rem;margin-top:16px}
-.chat{text-align:left;width:min(800px,100%);margin:32px auto 0;background:#fff;border-radius:30px;padding:20px;box-shadow:0 24px 50px -28px #a3365480}
-#log{position:relative;height:370px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:4px 4px 16px;overscroll-behavior:contain}
-.me{align-self:flex-end;max-width:85%;background:var(--wine);color:#fff;border-radius:22px 22px 6px 22px;padding:11px 18px;overflow-wrap:anywhere}
-.ans{max-width:94%}
-.ans h3{font-size:1.4rem;font-weight:700;margin-bottom:6px}
-.ans li{background:var(--pale);border-radius:16px;padding:11px 16px;margin-top:8px}.ans li b{display:block}
-.ans p+p{margin-top:8px}
-.dots{display:flex;gap:6px;padding:12px 4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:up .7s infinite alternate}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes up{to{transform:translateY(-6px)}}
-#qs{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px;border-top:2px solid var(--pale)}
-#qs button{background:#fff;border:2px solid var(--wine);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:500;cursor:pointer}
-#qs button:hover{background:var(--coral);border-color:var(--coral);color:#2a0412}
-form{display:flex;gap:8px;background:var(--pale);border-radius:99px;padding:6px}
-form:focus-within{box-shadow:0 0 0 3px var(--wine)}
-form input{flex:1;border:0;background:none;padding:8px 16px;outline:0}form input::placeholder{color:var(--soft);opacity:1}
-.btn{display:inline-block;background:var(--coral);color:#2a0412;border:0;border-radius:99px;padding:11px 22px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none}
-.btn:hover{background:#ff7a90}
-.note{font-size:.95rem;color:var(--soft);margin:12px 16px 0}
+header{position:relative;overflow:hidden}
+.hero{min-height:min(820px,calc(100svh - 90px));display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(280px,34vh,360px) clamp(48px,8vh,88px);position:relative}
+h1{font-size:clamp(2.9rem,8.2vw,7rem);line-height:.96;letter-spacing:-.05em;max-width:8.6em}
+.lead{font-size:clamp(1.2rem,1.8vw,1.45rem);line-height:1.45;color:#d2d1d2;max-width:31em;margin-top:26px}
+.acts{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:34px}
+.btn{display:inline-block;background:var(--ink);color:#0b0d10;border:0;border-radius:99px;padding:13px 26px;min-height:50px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#ffd2a0}
 
-section{padding-top:clamp(64px,9vw,112px)}
-h2{width:fit-content;max-width:100%;margin:0 0 32px auto;background:var(--wine);color:#fff;font-size:clamp(1.8rem,4.6vw,3.3rem);font-weight:700;padding:.42em .7em .48em;border-radius:.75em .75em .16em .75em}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.work article{background:#fff;border-radius:30px;padding:clamp(24px,3.6vw,44px)}
-.work .main{grid-column:1/-1;background:var(--coral);color:#2a0412;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;border-bottom-left-radius:8px}
-.work article:nth-child(2){border-bottom-left-radius:8px}
-.work h3{font-size:clamp(1.9rem,3.3vw,2.5rem);font-weight:700}
-.work .main h3{font-size:clamp(2.4rem,5.4vw,4.1rem);letter-spacing:-.035em}
-.tech{margin-top:12px;font-weight:600}
-.work ul{margin-top:20px}.main ul{margin-top:0}
-.work li{padding-block:12px;border-top:2px solid var(--pink)}.main li{border-color:#2a04123d}
-.main li:first-child{border:0;padding-top:0}
-.lead{font-size:1.25rem;margin-top:20px;line-height:1.4}
+.orb{position:absolute;right:-2%;top:-10px;width:clamp(300px,50vw,650px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.orb i{position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(circle at 24% 30%,#ff7a4d,#ff7a4d00 46%),radial-gradient(circle at 74% 24%,#ffd2a0,#ffd2a000 44%),radial-gradient(circle at 78% 72%,#5cc3ff,#5cc3ff00 48%),radial-gradient(circle at 28% 76%,#d62f55,#d62f5500 50%),#2150d8;animation:turn 26s linear infinite}
+.orb::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(200deg,#0b0d1000 35%,#0b0d10e6 82%),radial-gradient(circle at 60% 30%,#0b0d1000 45%,#0b0d1099 72%)}
+@keyframes turn{to{transform:rotate(1turn)}}
 
-.jobs{background:#fff;border-radius:30px 30px 30px 8px;padding:10px clamp(24px,3.6vw,44px)}
-.jobs li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);gap:4px 32px;padding-block:24px;border-top:2px solid var(--pink)}
-.jobs li:first-child{border:0}
-.jobs h3{font-size:1.5rem;font-weight:700;margin-bottom:4px}.jobs span{color:var(--soft);padding-top:3px}
-.skills{display:flex;flex-wrap:wrap;gap:12px}
-.skills li{font-size:clamp(1.35rem,3.1vw,2.25rem);font-weight:650;line-height:1.1;letter-spacing:-.02em;background:#fff;border-radius:99px;padding:.42em .8em .5em}
-.skills .hot{background:var(--coral);color:#2a0412}
-.also{margin-top:28px;font-size:1.2rem;max-width:44em}
+section{padding-top:clamp(80px,11vw,144px)}
+h2{font-size:clamp(2.3rem,5.4vw,4.2rem);line-height:1;letter-spacing:-.045em;margin-bottom:clamp(28px,4vw,48px)}
+.work article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;border-top:1px solid var(--line);padding-block:clamp(32px,4.4vw,56px);position:relative}
+.work article::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1);background:linear-gradient(90deg,#d62f55,#ff7a4d,#ffd2a0,#5cc3ff)}
+.work article:hover::before{transform:none}
+.work h3{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.04;letter-spacing:-.035em}
+.tech,.when{color:var(--soft)}.tech{margin-top:12px}
+.work p.sum{font-size:1.35rem;line-height:1.4}
+.work ul{margin-top:20px;color:#d2d1d2}.work li+li{margin-top:12px}
 
-footer{background:var(--wine);color:#fff;margin-top:clamp(64px,9vw,112px);padding-block:clamp(56px,8vw,96px) 28px}
-footer :focus-visible{outline-color:#fff}
-footer h2{background:none;padding:0;margin:0;font-size:clamp(2.4rem,6.4vw,4.8rem);letter-spacing:-.035em}
-.mail{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:26px;font-size:clamp(1.15rem,2.7vw,1.7rem)}
-.mail .btn{font-size:1.125rem}.mail a{overflow-wrap:anywhere}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:72px;color:#f3c3cf}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 64px;border-top:1px solid var(--line);padding-block:26px}
+.jobs h3{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em}
+.jobs p:not(.when){color:#d2d1d2;margin-top:4px}.when{padding-top:4px}
+.skills{display:flex;flex-wrap:wrap;gap:.1em .75em;font-size:clamp(1.8rem,4.9vw,3.9rem);line-height:1.2;letter-spacing:-.04em}
+.also{margin-top:36px;color:var(--soft);max-width:40em}
+
+footer{position:relative;overflow:hidden;margin-top:clamp(80px,11vw,144px);padding-top:clamp(40px,6vw,80px)}
+footer h2{font-size:clamp(2.9rem,8.2vw,7rem);letter-spacing:-.05em;margin:0}
+.mail{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:32px;font-size:clamp(1.2rem,2.6vw,1.8rem)}
+.mail a{overflow-wrap:anywhere}.mail .btn{font-size:1.15rem}
+.dawn{height:clamp(190px,27vw,380px);margin-top:40px;position:relative}
+.dawn::before{content:"";position:absolute;left:50%;top:0;width:max(150vw,900px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(180deg,#0b0d1000,#0b0d10 max(27vw,190px)),linear-gradient(90deg,#d62f55 12%,#ff7a4d 34%,#ffd2a0 52%,#5cc3ff 72%,#2150d8 90%)}
+.foot{position:absolute;inset:auto 0 0;padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
 @media(max-width:760px){
- .work,.work .main{grid-template-columns:minmax(0,1fr)}
- .jobs li{grid-template-columns:minmax(0,1fr)}
- .chat{padding:14px;border-radius:26px}
- nav div{gap:18px}
- #log{height:400px}
- #qs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px}#qs button{flex:none}
+ .work article,.jobs li{grid-template-columns:minmax(0,1fr)}
+ .orb{right:-26%;width:340px;top:0}
+ .hero{min-height:0;padding-top:300px}
+ .jobs .when{order:2}
+ .dawn{height:310px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb i{animation:none}.orb,.work article::before{transition:none}}
 </style>
-<noscript><style>.chat{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
-<header class="in">
-  <nav aria-label="Main"><b><a href="#">Vivek Kalariya</a></b><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+<header>
+ <div class="in">
+  <nav aria-label="Main"><a href="#">Vivek Kalariya</a><div><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
   <div class="hero">
-    <h1>Ask me about my work</h1>
-    <p>I’m Vivek, a developer who grows with AI.</p>
-    <div class="chat">
-      <div id="log" role="log" aria-label="Conversation" tabindex="0"></div>
-      <div id="qs" role="group" aria-label="Suggested questions"></div>
-      <form id="f"><input id="ask" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Type a question" aria-label="Type a question"><button class="btn">Ask</button></form>
-      <p class="note">These answers are prewritten. There’s no AI model behind them.</p>
-    </div>
+   <div class="orb" id="orb" aria-hidden="true"><i></i></div>
+   <div style="position:relative">
+    <h1>I’m a developer who grows with AI.</h1>
+    <p class="lead">AI changes quickly, so I keep exploring what’s new and learning how to use it well in real work.</p>
+    <div class="acts"><a class="btn" href="mailto:vivekkalariya12345@gmail.com">Email me</a><a href="#work">See my work</a></div>
+   </div>
   </div>
+ </div>
 </header>
 
 <main class="in">
-<section id="work"><h2>What have you built?</h2>
-  <div class="work">
-    <article class="main"><div><h3>1StopBedrooms</h3><p class="tech">Magento 1.9, Core PHP, jQuery, MySQL</p><p class="lead">A U.S. e-commerce platform. I work on the modules its teams use to manage products, orders and shipments.</p></div>
-      <ul><li>Built a bundle creation system that generates bundle SKUs from simple products, with full attribute mapping.</li><li>Built a central place to manage manufacturer product data, with automated reports that cut manual work for the data team.</li><li>Developed modules for sales by brand, order management and merchant analytics.</li><li>Took a lead role in performance tuning and database management.</li></ul></article>
-    <article><h3>Web scraping framework</h3><p class="tech">Python, BeautifulSoup, cURL, urllib</p>
-      <ul><li>Extracts structured product data from multi-level websites.</li><li>Picks the right extraction logic from the page type and HTML patterns.</li><li>New sites can be added with minimal code changes.</li></ul></article>
-    <article><h3>E-commerce web application</h3><p class="tech">Core PHP, MySQL, MVC, jQuery, Ajax</p>
-      <ul><li>A complete shopping site with product listings, categories and sign-in.</li><li>Cart and checkout that update through Ajax.</li><li>An admin panel for managing products and orders.</li></ul></article>
-  </div>
+<section id="work" class="work"><h2>Work</h2>
+ <article><div><h3>1StopBedrooms</h3><p class="tech">Magento 1.9, Core PHP, jQuery, MySQL</p></div>
+  <div><p class="sum">A U.S. e-commerce platform. I work on the modules its teams use to manage products, orders and shipments.</p>
+  <ul><li>Built a bundle creation system that generates bundle SKUs from simple products, with full attribute mapping.</li><li>Built a central place to manage manufacturer product data, with automated reports that cut manual work for the data team.</li><li>Developed modules for sales by brand, order management and merchant analytics.</li><li>Took a lead role in performance tuning and database management.</li></ul></div></article>
+ <article><div><h3>Web scraping framework</h3><p class="tech">Python, BeautifulSoup, cURL, urllib</p></div>
+  <div><p class="sum">A reusable framework that turns multi-level websites into structured product data.</p>
+  <ul><li>Picks the right extraction logic from the page type and HTML patterns.</li><li>Handles several data formats and pagination styles, with retries and failure handling.</li><li>New sites can be added with minimal code changes.</li></ul></div></article>
+ <article><div><h3>E-commerce web application</h3><p class="tech">Core PHP, MySQL, MVC, jQuery, Ajax</p></div>
+  <div><p class="sum">A complete shopping site written in Core PHP on an MVC structure.</p>
+  <ul><li>Product listings, categories, sign-in, and a cart and checkout that update through Ajax.</li><li>An admin panel for managing products and orders.</li></ul></div></article>
 </section>
 
-<section id="experience"><h2>Where have you worked?</h2>
-  <ul class="jobs">
-    <li><span>January 2024 – present</span><div><h3>Software Developer, Cybercom Creation</h3><p>Magento and PHP e-commerce development, and Python web scraping. Ahmedabad.</p></div></li>
-    <li><span>July – August 2023</span><div><h3>Software Developer Intern, Highsense</h3><p>Surat.</p></div></li>
-    <li><span>2023</span><div><h3>Python Bootcamp, IIT Bombay</h3><p>A seven-day virtual program.</p></div></li>
-    <li><span>2022 – 2023</span><div><h3>Co-leader, Techno Club management team</h3><p>Co-led events from start to finish, from planning and permissions to logistics.</p></div></li>
-    <li><span>September 2020 – September 2024</span><div><h3>Bachelor of Engineering</h3><p>Gujarat Technological University.</p></div></li>
-  </ul>
+<section id="experience"><h2>Experience</h2>
+ <ul class="jobs">
+  <li><p class="when">January 2024 – present</p><div><h3>Software Developer, Cybercom Creation</h3><p>Magento and PHP e-commerce development, and Python web scraping. Ahmedabad.</p></div></li>
+  <li><p class="when">July – August 2023</p><div><h3>Software Developer Intern, Highsense</h3><p>Surat.</p></div></li>
+  <li><p class="when">2023</p><div><h3>Python Bootcamp, IIT Bombay</h3><p>A seven-day virtual program.</p></div></li>
+  <li><p class="when">2022 – 2023</p><div><h3>Co-leader, Techno Club management team</h3><p>Co-led events from start to finish, from planning and permissions to logistics.</p></div></li>
+  <li><p class="when">September 2020 – September 2024</p><div><h3>Bachelor of Engineering</h3><p>Gujarat Technological University.</p></div></li>
+ </ul>
 </section>
 
-<section id="skills"><h2>What are you good at?</h2>
-  <ul class="skills"><li class="hot">PHP</li><li>Python</li><li>JavaScript</li><li class="hot">Magento</li><li>MySQL</li><li>jQuery and Ajax</li><li>BeautifulSoup</li><li>MVC architecture</li><li class="hot">Debugging</li><li>Performance tuning</li><li>Team coordination</li><li>Project management</li></ul>
-  <p class="also">Away from work, I like trying new web technologies, reading about system design, gaming and solving logic puzzles.</p>
+<section id="skills"><h2>Skills</h2>
+ <ul class="skills"><li>PHP</li><li>Python</li><li>JavaScript</li><li>Magento</li><li>MySQL</li><li>jQuery</li><li>Ajax</li><li>BeautifulSoup</li><li>MVC</li><li>Debugging</li><li>Performance tuning</li><li>Team coordination</li></ul>
+ <p class="also">Away from work, I like trying new web technologies, reading about system design, gaming and solving logic puzzles.</p>
 </section>
 </main>
 
-<footer id="contact"><div class="in">
-  <h2>Still have a question?</h2>
-  <div class="mail"><a href="mailto:vivekkalariya12345@gmail.com">vivekkalariya12345@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div>
-  <div class="foot"><span>Vivek Kalariya, Ahmedabad, India</span><a href="https://www.linkedin.com/in/vivek-kalariya-265904236">LinkedIn</a></div>
-</div></footer>
+<footer id="contact">
+ <div class="in"><h2>Let’s talk.</h2>
+  <div class="mail"><a href="mailto:vivekkalariya12345@gmail.com">vivekkalariya12345@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button></div></div>
+ <div class="dawn"><div class="foot in"><span>Vivek Kalariya, Ahmedabad, India</span><a href="https://www.linkedin.com/in/vivek-kalariya-265904236">LinkedIn</a></div></div>
+</footer>
 
 <script>{
-const $ = id => document.getElementById(id);
-const el = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html || ''; return d; };
-const list = rows => '<ul>' + rows.map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join('') + '</ul>';
-const MAIL = 'vivekkalariya12345@gmail.com';
-
-/* To change the chat, edit this list: [question, words that match it, answer] */
-const QA = [
-  ['What have you built?', /\b(built?|projects?|portfolio|work(ed)? on|made)\b/i,
-   '<h3>Three projects I’d show first</h3>' + list([['1StopBedrooms', 'Bundles, manufacturer data and order tools for a U.S. store'], ['Web scraping framework', 'Turns different websites into clean product data'], ['E-commerce web application', 'A complete shop in Core PHP']])],
-  ['How do you use AI?', /\b(ai|a\.i\.|chatgpt|claude|llm|gpt|copilot|artificial)\b/i,
-   '<h3>I keep exploring what’s new</h3><p>AI changes quickly. I try new features as they arrive and learn how to use them well in real work.</p>'],
-  ['Where do you work?', /\b(where.*work|working|job|company|experience|years?|cybercom|intern(ship)?|career|current(ly)?)\b/i,
-   '<h3>Cybercom Creation, since January 2024</h3><p>I’m a Software Developer there, working on Magento and PHP e-commerce and Python web scraping.</p>' + list([['Before that', 'Software Developer Intern at Highsense, July to August 2023']])],
-  ['What are your skills?', /\b(skills?|tech|stack|languages?|tools?|php|python|javascript|mysql|jquery|good at)\b/i,
-   '<h3>Mostly backend, with the frontend to match</h3>' + list([['Languages', 'PHP, Python, JavaScript'], ['Platforms and data', 'Magento, MySQL, jQuery, BeautifulSoup'], ['Working style', 'Debugging, performance tuning, team coordination']])],
-  ['How can I contact you?', /\b(contact|e-?mail|hire|hiring|reach|linkedin|phone|call|available|talk)\b/i,
-   `<h3>Email is best</h3><p><a href="mailto:${MAIL}">${MAIL}</a></p><p>You can also find me on <a href="https://www.linkedin.com/in/vivek-kalariya-265904236">LinkedIn</a>.</p>`]
-];
-const MORE = [
-  [/1\s*stop|bedroom|magento|bundle/i, '<h3>1StopBedrooms</h3><p>A U.S. e-commerce platform on Magento 1.9. I built its bundle creation system and a central place to manage manufacturer data, and took a lead role in performance tuning.</p>'],
-  [/scrap|crawl|beautifulsoup/i, '<h3>My web scraping framework</h3><p>It’s written in Python. It looks at the page type and HTML patterns, picks the right extraction logic and outputs clean product data.</p>'],
-  [/\b(stud(y|ied)|education|degree|college|university|qualification)\b/i, '<h3>Bachelor of Engineering</h3><p>Gujarat Technological University, September 2020 to September 2024.</p>'],
-  [/\b(live|located|location|city|based|from)\b/i, '<h3>Ahmedabad, India</h3>'],
-  [/\b(hobb(y|ies)|interests?|free time|fun|games?|gaming)\b/i, '<h3>Games and logic puzzles</h3><p>I also like trying new web technologies and reading about system design.</p>'],
-  [/\b(who are you|about you|yourself|your name)\b/i, '<h3>I’m Vivek Kalariya</h3><p>A software developer in Ahmedabad who works on e-commerce systems and keeps exploring AI.</p>'],
-  [/^\s*(hi|hey|hello|namaste|good (morning|afternoon|evening))\b/i, '<h3>Hi, nice to meet you</h3><p>Ask me about my projects, my job or my skills.</p>']
-];
-const NONE = `<h3>I haven’t written an answer for that yet</h3><p>Try one of the questions below, or email me at <a href="mailto:${MAIL}">${MAIL}</a>.</p>`;
-const find = q => (MORE.find(m => m[0].test(q)) || [])[1] || (QA.find(x => x[1].test(q)) || [])[2] || NONE;
-
-const log = $('log'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer, waiting;
-function say(q, a, now) {
-  if (waiting) { clearTimeout(timer); waiting(); }
-  const me = el('me'); me.textContent = q;
-  const box = el('ans', '<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>');
-  log.append(me, box);
-  const top = () => { log.scrollTop = me.offsetTop - 4; };
-  waiting = () => { box.innerHTML = a; waiting = null; top(); };
-  top();
-  if (now || calm) waiting(); else timer = setTimeout(() => waiting && waiting(), 550);
-}
-QA.forEach(([q, , a]) => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => say(q, a); $('qs').append(b);
-});
-$('f').onsubmit = e => { e.preventDefault(); const q = $('ask').value.trim(); if (!q) return; $('ask').value = ''; say(q, find(q)); };
-say(QA[0][0], QA[0][2], true);
-
-$('copy').onclick = async e => {
+const orb = document.getElementById('orb');
+/* The light drifts slightly toward the mouse */
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches)
+  addEventListener('pointermove', e => {
+    orb.style.setProperty('--px', ((e.clientX / innerWidth - .5) * 44).toFixed(1));
+    orb.style.setProperty('--py', ((e.clientY / innerHeight - .5) * 44).toFixed(1));
+  }, {passive: true});
+document.getElementById('copy').onclick = async e => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(MAIL); b.textContent = 'Copied'; } catch { b.textContent = 'Select the address to copy'; }
+  try { await navigator.clipboard.writeText('vivekkalariya12345@gmail.com'); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select the address to copy'; }
   setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
 };
 }</script>
