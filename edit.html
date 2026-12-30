@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit resume | Vivek Kalariya</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&display=swap">
+<style>
+:root{--bg:#0b0d10;--panel:#15181d;--ink:#f4f1ec;--soft:#b4b4ba;--line:#ffffff2b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.5 Urbanist,"Century Gothic",Arial,sans-serif}
+h1,h2,p{margin:0;font-weight:400}a{color:inherit;text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid #ffd2a0;outline-offset:2px}
+.btn{background:var(--ink);color:#0b0d10;border:0;border-radius:99px;padding:9px 20px;min-height:44px;font-weight:600}.btn:hover{background:#ffd2a0}
+.ghost{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 17px;min-height:44px}.ghost:hover{border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}
+label{display:block;color:var(--soft);font-size:.95rem}
+input:not([type=checkbox]),textarea{display:block;width:100%;margin-top:4px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:1.05rem}
+textarea{resize:vertical;line-height:1.45;field-sizing:content;min-height:88px;max-height:420px}
+#login{min-height:100svh;display:grid;place-items:center;padding:24px}
+#login form{width:min(400px,100%);display:grid;gap:18px}
+#login h1{font-size:2.6rem;line-height:1;letter-spacing:-.04em}
+.err{color:#ff9c86}
+.top{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 24px}
+.top h1{font-size:1.45rem;letter-spacing:-.02em;margin-right:auto}
+#state{color:var(--soft)}#state.bad{color:#ff9c86}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:24px;max-width:1500px;margin:auto}
+.view{position:sticky;top:94px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;display:grid;gap:14px}
+.view svg{display:block;width:100%;background:#fff;border-radius:6px;font-family:Helvetica,Arial,sans-serif}
+.view p{color:var(--soft)}
+.card{background:var(--panel);border-radius:16px;padding:18px;margin-bottom:16px;border:1px solid transparent}
+.card.off>:not(.head){display:none}.card.off{opacity:.65}
+.card.over{border-color:#ff7a4d}.card.drag{opacity:.4}
+.head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.head .t{flex:1 1 150px;margin:0;font-size:1.3rem;background:none;border-color:transparent;padding:6px 8px}.head .t:hover,.head .t:focus{border-color:var(--line)}
+.grip{cursor:grab;color:var(--soft);padding:8px 6px;font-size:1.2rem;line-height:1;user-select:none}
+.i{background:none;border:1px solid var(--line);border-radius:10px;min-width:42px;min-height:42px;padding:4px 10px}.i:hover:not(:disabled){border-color:var(--ink)}
+.item{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.body{margin-top:12px;display:grid;gap:12px}
+.check{display:flex;gap:9px;align-items:center;color:var(--ink);min-height:42px}.check input{width:19px;height:19px;accent-color:#ff7a4d}
+.contact{display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:12px}
+.add{background:var(--panel);border-radius:16px;padding:18px}.add h2{font-size:1.3rem;margin-bottom:10px}
+.tabs{display:none}
+@media(max-width:900px){
+ .cols{grid-template-columns:minmax(0,1fr);padding:16px}.top{padding:10px 16px}
+ .top{flex-wrap:nowrap;overflow-x:auto}.top>*{flex:none}.top h1{display:none}#state{order:9}#save{order:-1}
+ .tabs{display:inline-flex}.view{position:static;max-height:none}
+ body:not(.seeing) .view,body.seeing .form{display:none}
+ .contact,.two{grid-template-columns:minmax(0,1fr)}.grip{display:none}
+}
+</style>
+</head>
+<body>
+<main id="login"><form id="lf">
+  <h1>Edit resume</h1>
+  <p>Only Vivek can sign in here. Looking for the resume? <a href="./">Download it from the website</a>.</p>
+  <label>Email<input id="em" type="email" autocomplete="username" required></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="le" role="alert" hidden></p>
+  <button class="btn" id="lb">Sign in</button>
+</form></main>
+
+<div id="app" hidden>
+  <div class="top">
+    <h1>Edit resume</h1><span id="state" role="status"></span>
+    <button class="ghost tabs" id="see" type="button">Preview</button>
+    <button class="ghost" id="undo" type="button">Undo</button>
+    <button class="ghost" id="full" type="button">Download my copy</button>
+    <button class="btn" id="save" type="button">Save</button>
+    <button class="ghost" id="out" type="button">Sign out</button>
+  </div>
+  <div class="cols"><div class="form" id="form"></div>
+  <div class="view"><p id="pages"></p><div id="pv" style="display:grid;gap:14px"></div></div></div>
+</div>
+
+<script src="resume.js"></script>
+<script>{
+const $ = id => document.getElementById(id);
+let ses = null, data = null, saved = '', past = [], mark = '', timer, turn = 0;
+
+/* ---------- Small helpers ---------- */
+const el = (tag, at = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const k in at) k.startsWith('on') ? n[k] = at[k] : k in n && k !== 'list' ? n[k] = at[k] : n.setAttribute(k, at[k]);
+  n.append(...kids.filter(k => k != null)); return n;
+};
+const state = (t, bad) => { $('state').textContent = t; $('state').className = bad ? 'bad' : ''; };
+const now = () => JSON.stringify(data), dirty = () => data && now() !== saved;
+
+/* ---------- Sign in ---------- */
+const keep = s => { ses = s && {at: s.access_token, rt: s.refresh_token, end: Date.now() + (s.expires_in - 60) * 1000}; try { ses ? sessionStorage.setItem('resume', JSON.stringify(ses)) : sessionStorage.removeItem('resume'); } catch {} };
+let fresh;
+async function token() {
+  if (!ses) throw Object.assign(new Error('Signed out'), {status: 401});
+  if (Date.now() < ses.end) return ses.at;
+  fresh ||= Resume.call('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: JSON.stringify({refresh_token: ses.rt})}).then(keep).finally(() => { fresh = null; });
+  await fresh; return ses.at;
+}
+$('lf').onsubmit = async e => {
+  e.preventDefault(); $('lb').disabled = true; $('le').hidden = true;
+  try {
+    keep(await Resume.call('/auth/v1/token?grant_type=password', {method: 'POST', body: JSON.stringify({email: $('em').value.trim(), password: $('pw').value})}));
+    $('pw').value = ''; await open();
+  } catch (x) {
+    $('le').textContent = x.status === 400 ? 'That email and password don’t match.' : 'Could not sign in. Check your connection and try again.'; $('le').hidden = false;
+  }
+  $('lb').disabled = false;
+};
+$('out').onclick = async () => {
+  if (dirty() && !$('out').dataset.sure) { $('out').dataset.sure = 1; $('out').textContent = 'Sign out without saving'; setTimeout(() => { delete $('out').dataset.sure; $('out').textContent = 'Sign out'; }, 4000); return; }
+  try { await Resume.call('/auth/v1/logout', {method: 'POST', token: ses.at}); } catch {}
+  saved = now(); keep(null); location.reload();
+};
+async function open() {
+  const got = await Resume.load('full', await token());
+  if (data === null) { data = got || Resume.tidy(Resume.copy(Resume.START)); saved = got ? now() : ''; }
+  mark = now(); $('login').hidden = true; $('app').hidden = false;
+  render(); state(got ? 'All changes saved' : 'Not saved yet. Press Save to publish.');
+}
+
+/* ---------- Changes ---------- */
+function touched() {
+  state(dirty() ? 'Unsaved changes' : 'All changes saved'); $('undo').disabled = !past.length && now() === mark;
+  clearTimeout(timer); timer = setTimeout(() => { note(); show(); }, 350);
+}
+function note() { const n = now(); if (n !== mark) { past.push(mark); if (past.length > 100) past.shift(); mark = n; } $('undo').disabled = !past.length; }
+function change(fn) { note(); fn(); note(); render(); touched(); }
+$('undo').onclick = () => { note(); if (!past.length) return; mark = past.pop(); data = JSON.parse(mark); render(); touched(); };
+async function show() {
+  const t = ++turn;
+  try {
+    const n = await Resume.preview(Resume.publicVersion(data), $('pv')); if (t !== turn) return;
+    const odd = Resume.unsupported(data);
+    $('pages').textContent = `What visitors download: ${n} page${n > 1 ? 's' : ''}` + (data.onePage && n > 1 ? '. Too long for one page, so shorten something to fit.' : '') + (odd.length ? `. These characters can’t be printed: ${odd.slice(0, 8).join(' ')}` : '');
+  } catch { $('pages').textContent = 'The preview could not load. Check your connection.'; }
+}
+$('save').onclick = async () => {
+  $('save').disabled = true; state('Saving…'); const sent = now();
+  try { await Resume.save(JSON.parse(sent), await token()); saved = sent; state(dirty() ? 'Unsaved changes' : 'Saved. The website now has this version.'); }
+  catch (e) { state(e.status === 401 || e.status === 403 || e.status === 400 ? 'Not saved: this account isn’t allowed, or you were signed out.' : 'Not saved. Check your connection and try again.', true); }
+  $('save').disabled = false;
+};
+$('full').onclick = async () => { try { const d = Resume.copy(data); d.contacts.forEach(c => { c.hidden = false; }); d.sections = d.sections.filter(s => !s.hidden); await Resume.download(d); } catch { state('The PDF could not be made. Check your connection.', true); } };
+$('see').onclick = () => { $('see').textContent = document.body.classList.toggle('seeing') ? 'Edit' : 'Preview'; scrollTo(0, 0); };
+addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && data) { e.preventDefault(); $('save').click(); } });
+
+/* ---------- Form ---------- */
+const field = (label, o, k, hint) => el('label', {}, label, el('input', {value: o[k], placeholder: hint || '', oninput: e => { o[k] = e.target.value; touched(); }}));
+const area = (label, o, k, hint) => el('label', {}, label, el('textarea', {value: o[k], placeholder: hint || '', oninput: e => { o[k] = e.target.value; touched(); }}));
+const check = (label, on, fn) => el('label', {className: 'check'}, el('input', {type: 'checkbox', checked: on, onchange: e => fn(e.target.checked)}), label);
+const move = (list, i, by) => change(() => { const [x] = list.splice(i, 1); list.splice(i + by, 0, x); });
+const tools = (list, i, what) => [
+  el('button', {type: 'button', className: 'i', title: 'Move up', 'aria-label': `Move ${what} up`, disabled: !i, onclick: () => move(list, i, -1)}, '↑'),
+  el('button', {type: 'button', className: 'i', title: 'Move down', 'aria-label': `Move ${what} down`, disabled: i === list.length - 1, onclick: () => move(list, i, 1)}, '↓'),
+  el('button', {type: 'button', className: 'i', 'aria-label': `Delete ${what}`, onclick: () => { change(() => list.splice(i, 1)); state('Deleted. Press Undo to bring it back.'); }}, 'Delete')];
+const blank = {text: () => ({title: 'New section', kind: 'text', hidden: false, text: ''}), entries: () => ({title: 'New section', kind: 'entries', hidden: false, items: [{title: '', sub: '', date: '', points: ''}]}), tags: () => ({title: 'New section', kind: 'tags', hidden: false, tags: ''})};
+let from = null;
+function section(s, i) {
+  const body = el('div', {className: 'body'});
+  if (s.kind === 'text') body.append(area('Text', s, 'text'));
+  if (s.kind === 'tags') body.append(area('List, separated by commas', s, 'tags', 'PHP, Python, Magento'));
+  if (s.kind === 'entries') {
+    s.items.forEach((x, n) => body.append(el('div', {className: 'item'},
+      el('div', {className: 'two'}, field('Title', x, 'title', 'Job, project or degree'), field('Dates', x, 'date', '01/2024 – Present')),
+      field('Company, place or tools', x, 'sub'), area('Bullet points, one per line', x, 'points'),
+      el('div', {className: 'row'}, ...tools(s.items, n, x.title || 'entry')))));
+    body.append(el('div', {}, el('button', {type: 'button', className: 'ghost', onclick: () => change(() => s.items.push({title: '', sub: '', date: '', points: ''}))}, `Add to ${s.title || 'section'}`)));
+  }
+  const grip = el('span', {className: 'grip', title: 'Drag to move', 'aria-hidden': 'true', draggable: true}, '⠿');
+  const card = el('div', {className: 'card' + (s.hidden ? ' off' : '')},
+    el('div', {className: 'head'}, grip, el('input', {className: 't', value: s.title, 'aria-label': 'Section name', oninput: e => { s.title = e.target.value; touched(); }}),
+      check('Show', !s.hidden, v => change(() => { s.hidden = !v; })), ...tools(data.sections, i, s.title || 'section')), body);
+  grip.ondragstart = e => { from = i; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', s.title); e.dataTransfer.setDragImage(card, 20, 20); card.classList.add('drag'); };
+  grip.ondragend = () => { from = null; card.classList.remove('drag'); };
+  card.ondragover = e => { if (from !== null) { e.preventDefault(); card.classList.toggle('over', from !== i); } };
+  card.ondragleave = () => card.classList.remove('over');
+  card.ondrop = e => { if (from === null) return; e.preventDefault(); const f = from; from = null; if (f !== i) move(data.sections, f, i - f); else card.classList.remove('over'); };
+  return card;
+}
+function render() {
+  const y = scrollY, C = data.contacts;
+  $('form').replaceChildren(
+    el('div', {className: 'card'}, el('div', {className: 'body', style: 'margin:0'},
+      el('div', {className: 'two'}, field('Name', data, 'name'), field('Job title', data, 'title')),
+      ...C.map((c, i) => el('div', {className: 'contact'}, field('Contact text', c, 'text'), field('Link (optional)', c, 'url', 'https://, mailto: or tel:'),
+        el('div', {className: 'row'}, check('Public', !c.hidden, v => change(() => { c.hidden = !v; })), ...tools(C, i, c.text || 'contact')))),
+      el('p', {style: 'color:var(--soft)'}, 'Contacts that aren’t public appear only in “Download my copy”, never on the website.'),
+      el('div', {className: 'row'}, el('button', {type: 'button', className: 'ghost', onclick: () => change(() => C.push({text: '', url: '', hidden: false}))}, 'Add contact'),
+        el('button', {type: 'button', className: 'ghost', onclick: () => change(() => C.push({text: '', url: '', hidden: true}))}, 'Add private phone'),
+        check('Fit on one page', data.onePage, v => change(() => { data.onePage = v; }))))),
+    ...data.sections.map(section),
+    el('div', {className: 'add'}, el('h2', {}, 'Add a section'), el('div', {className: 'row'},
+      ...[['entries', 'Jobs or projects'], ['tags', 'Skills list'], ['text', 'Paragraph']].map(([k, t]) => el('button', {type: 'button', className: 'ghost', onclick: () => {
+        change(() => data.sections.push(blank[k]())); const a = document.querySelectorAll('.card .t'), n = a[a.length - 1]; n.focus(); n.select(); }}, t)))));
+  scrollTo(0, y); show();
+}
+
+/* ---------- Start ---------- */
+try { ses = JSON.parse(sessionStorage.getItem('resume')); } catch {}
+if (ses) open().catch(() => keep(null));
+}</script>
+</body>
+</html>
